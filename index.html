@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B0B0F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Turni">
+  <meta name="application-name" content="Turni">
+  <meta name="format-detection" content="telephone=no">
+  <title>Turni</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- HOME -->
+    <section id="v-home" class="vista" aria-label="Home">
+      <div id="homeCorpo" class="scorri pad-top"></div>
+    </section>
+
+    <!-- CALENDARIO -->
+    <section id="v-calendario" class="vista" aria-label="Calendario">
+      <header class="testata">
+        <div class="nav">
+          <div class="frecce">
+            <button id="btnPrev" class="tondo" aria-label="Mese precedente">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button id="btnNext" class="tondo" aria-label="Mese successivo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="nav-azioni">
+            <div class="modo" role="group" aria-label="Vista">
+              <button id="modoLista" aria-label="Vista lista">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </button>
+              <button id="modoGriglia" aria-label="Vista griglia">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h4.5v4.5H4zM9.75 4h4.5v4.5h-4.5zM15.5 4H20v4.5h-4.5zM4 9.75h4.5v4.5H4zm5.75 0h4.5v4.5h-4.5zm5.75 0H20v4.5h-4.5zM4 15.5h4.5V20H4zm5.75 0h4.5V20h-4.5zm5.75 0H20V20h-4.5z"/></svg>
+              </button>
+            </div>
+            <button id="btnOggi" class="pillola-btn">Oggi</button>
+          </div>
+        </div>
+        <button id="titolo" class="titolo" aria-label="Scegli mese e anno">
+          <span id="titoloMese">Mese</span> <span id="titoloAnno" class="anno">Anno</span>
+          <svg class="freccina" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="contatori" class="contatori" aria-label="Contatori del mese"></div>
+      </header>
+      <main id="lista" class="lista scorri"></main>
+    </section>
+
+    <!-- RIEPILOGO -->
+    <section id="v-riepilogo" class="vista" aria-label="Riepilogo">
+      <div id="riepilogoCorpo" class="scorri pad-top"></div>
+    </section>
+
+    <!-- IMPOSTAZIONI -->
+    <section id="v-impostazioni" class="vista" aria-label="Impostazioni">
+      <div id="corpoImpostazioni" class="scorri pad-top"></div>
+    </section>
+
+    <nav class="tabbar" aria-label="Sezioni">
+      <button data-vista="home" aria-label="Home">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4.5 13 14 5l9.5 8M7 11v11.5h5.5v-6.5h3v6.5H21V11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Oggi</span>
+      </button>
+      <button data-vista="calendario" aria-label="Calendario">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4.5" y="6.5" width="19" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4.5 11.5h19M9.5 4v4.5M18.5 4v4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="16" r="1.6" fill="currentColor"/><circle cx="14" cy="16" r="1.6" fill="currentColor"/><circle cx="18" cy="16" r="1.6" fill="currentColor"/><circle cx="10" cy="20" r="1.6" fill="currentColor"/></svg>
+        <span>Calendario</span>
+      </button>
+      <button data-vista="riepilogo" aria-label="Riepilogo">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 5.5h16v17H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 10.5h8M10 14h8M10 17.5h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span>Riepilogo</span>
+      </button>
+      <button data-vista="impostazioni" aria-label="Impostazioni">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.3 7.3 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.6a7.3 7.3 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.5 8.8a.5.5 0 0 0 .1.6l2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .2.3.4.5.4h3.8c.2 0 .5-.2.5-.4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6l-2-1.6ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
+        <span>Impostazioni</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="velo" class="velo"></div>
+
+  <section id="foglioGiorno" class="foglio" role="dialog" aria-modal="true" aria-labelledby="titoloGiorno">
+    <div class="maniglia-area"><div class="maniglia"></div></div>
+    <div id="corpoGiorno" class="foglio-corpo"></div>
+  </section>
+
+  <div id="benvenuto" class="benvenuto" aria-live="polite"></div>
+  <div id="dialogo" class="dialogo" role="alertdialog" aria-modal="true"></div>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="banner" class="banner" role="status">
+    <span>Nuova versione disponibile</span>
+    <button id="btnAggiorna">Aggiorna</button>
+  </div>
+  <input id="fileImport" type="file" accept="application/json,.json" hidden>
+
+  <noscript><p style="padding:2rem;color:#fff">Turni richiede JavaScript.</p></noscript>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

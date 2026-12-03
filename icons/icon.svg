@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sfondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26262D"/>
+      <stop offset="1" stop-color="#08080B"/>
+    </linearGradient>
+    <linearGradient id="foglio" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E5E5EA"/>
+    </linearGradient>
+    <linearGradient id="ambra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC24D"/>
+      <stop offset="1" stop-color="#FF9F0A"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sfondo)"/>
+  <!-- calendario -->
+  <rect x="112" y="128" width="268" height="252" rx="44" fill="url(#foglio)"/>
+  <path d="M156 128h180a44 44 0 0 1 44 44v28H112v-28a44 44 0 0 1 44-44z" fill="#FF453A"/>
+  <rect x="166" y="100" width="22" height="60" rx="11" fill="#E5E5EA" stroke="#08080B" stroke-width="6"/>
+  <rect x="304" y="100" width="22" height="60" rx="11" fill="#E5E5EA" stroke="#08080B" stroke-width="6"/>
+  <!-- giorni -->
+  <rect x="144" y="226" width="44" height="34" rx="9" fill="#C7C7CC"/>
+  <rect x="200" y="226" width="44" height="34" rx="9" fill="#C7C7CC"/>
+  <rect x="256" y="226" width="44" height="34" rx="9" fill="#30D158"/>
+  <rect x="144" y="274" width="44" height="34" rx="9" fill="#C7C7CC"/>
+  <rect x="200" y="274" width="44" height="34" rx="9" fill="#FF453A"/>
+  <rect x="144" y="322" width="44" height="34" rx="9" fill="#C7C7CC"/>
+  <!-- orologio -->
+  <circle cx="338" cy="338" r="82" fill="#08080B"/>
+  <circle cx="338" cy="338" r="70" fill="url(#ambra)"/>
+  <path d="M338 296v44l30 18" fill="none" stroke="#1C1C1E" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="338" cy="340" r="8" fill="#1C1C1E"/>
+</svg>

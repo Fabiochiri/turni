@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Turni · Test</title>
+  <style>
+    body { margin: 0; padding: max(16px, env(safe-area-inset-top)) 16px 32px; background: #000; color: #fff;
+      font: 15px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif; }
+    h1 { font-size: 28px; margin: 8px 0 4px; }
+    #sommario { font-size: 17px; font-weight: 600; margin-bottom: 16px; }
+    #sommario.ok { color: #30D158; } #sommario.ko { color: #FF453A; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: rgba(235,235,245,.6); margin: 20px 0 6px; }
+    ul { list-style: none; margin: 0; padding: 0; background: #1C1C1E; border-radius: 12px; overflow: hidden; }
+    li { padding: 10px 14px; border-bottom: 1px solid rgba(84,84,88,.5); }
+    li:last-child { border-bottom: 0; }
+    .det { display: block; color: #FF453A; font-size: 13px; margin-top: 4px; word-break: break-word; }
+    a { color: #0A84FF; }
+  </style>
+</head>
+<body>
+  <h1>Test automatici</h1>
+  <div id="sommario">Esecuzione…</div>
+  <div id="out"></div>
+  <p><a href="./">← Torna all'app</a></p>
+  <script type="module">
+    import { eseguiTest } from './js/tests.js';
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const r = eseguiTest();
+    const gruppi = [...new Set(r.map((t) => t.gruppo))];
+    document.getElementById('out').innerHTML = gruppi.map((g) => `<h2>${esc(g)}</h2><ul>${
+      r.filter((t) => t.gruppo === g).map((t) => `<li>${t.ok ? '✅' : '❌'} ${esc(t.nome)}${t.ok ? '' : `<span class="det">${esc(t.dettaglio)}</span>`}</li>`).join('')
+    }</ul>`).join('');
+    const ok = r.filter((t) => t.ok).length;
+    const s = document.getElementById('sommario');
+    s.textContent = ok === r.length ? `✅ Tutti i ${r.length} test superati` : `❌ ${r.length - ok} test falliti su ${r.length}`;
+    s.className = ok === r.length ? 'ok' : 'ko';
+  </script>
+</body>
+</html>
